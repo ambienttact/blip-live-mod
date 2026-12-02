@@ -1,21 +1,21 @@
-const modalities = {
-  rgb: ["First-person RGB image of a kitchen worktop", "RGB preserves the full scene in color."],
-  depth: ["Grayscale depth map of the kitchen worktop", "Depth encodes the distance to surfaces in the scene."],
-  gaze: ["Gaze-centered image of the kitchen with softened peripheral detail", "Gaze preserves detail around the wearer’s point of attention."]
-};
+const exampleOptions = document.querySelector(".example-options");
+const exampleButtons = exampleOptions.querySelectorAll("button");
 
-const buttons = document.querySelectorAll("[data-mode]");
-const scene = document.querySelector("#scene");
-for (const button of buttons) {
-  button.addEventListener("click", () => {
-    const mode = button.dataset.mode;
-    const [description, caption] = modalities[mode];
-    scene.src = "assets/" + mode + ".png";
-    scene.alt = description;
-    document.querySelector("#scene-note").textContent = caption;
-    for (const other of buttons) other.setAttribute("aria-pressed", String(other === button));
-  });
+function selectExample(selected) {
+  for (const button of exampleButtons) {
+    const video = document.getElementById(button.getAttribute("aria-controls"));
+    const active = button === selected;
+    if (!active) video.pause();
+    video.hidden = !active;
+    button.setAttribute("aria-pressed", String(active));
+  }
 }
+
+for (const button of exampleButtons) {
+  button.addEventListener("click", () => selectExample(button));
+}
+selectExample(exampleButtons[0]);
+exampleOptions.hidden = false;
 
 for (const playButton of document.querySelectorAll(".video-play")) {
   const video = document.getElementById(playButton.getAttribute("aria-controls"));

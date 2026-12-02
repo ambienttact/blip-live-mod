@@ -49,18 +49,21 @@
     <!-- <p>Smart glasses can carry multiple sensors, such as RGB cameras, depth sensors, and eye trackers. Yet most proactive video assistants rely on RGB video alone. Depth can help an assistant tell when a pot comes within reach, while gaze can reveal when your attention shifts to it. Which signal matters depends on your request and what’s happening at that moment, but keeping every sensor active and processing every input draws on the wearable's limited battery.</p> -->
     <p>Wearables like smart glasses can be equipped with multiple sensors, capturing not only RGB video but also depth and gaze. These modalities provide complementary information about the wearer's surroundings: depth reveals how far away objects are, while gaze indicates what the wearer is looking at. Depending on the task and situation, different modalities can provide the most useful information. However, continuously capturing and processing every modality can be costly, particularly for battery-constrained wearable devices.</p>
     <p><span class="model-name">BLIP-Live-MoD</span> learns to observe modalities on demand, deciding which modalities are most useful based on the evidence seen so far. In doing so, it learns not only when to respond but also which modalities to observe next.</p></div>
-      <figure class="viewer">
-        <figcaption><span class="signal" aria-hidden="true"></span> Input modalities</figcaption>
-        <div class="viewer-body">
-          <div class="viewport"><img id="scene" src="assets/rgb.png" alt="First-person RGB image of a kitchen worktop" width="448" height="448"></div>
-          <div class="switches" role="group" aria-label="Select an input modality">
-            <button type="button" data-mode="rgb" aria-pressed="true"><img src="assets/rgb.png" alt=""><span>RGB</span></button>
-            <button type="button" data-mode="depth" aria-pressed="false"><img src="assets/depth.png" alt=""><span>Depth</span></button>
-            <button type="button" data-mode="gaze" aria-pressed="false"><img src="assets/gaze.png" alt=""><span>Gaze</span></button>
-          </div>
-        </div>
-        <p id="scene-note" aria-live="polite">RGB preserves the full scene in color.</p>
-      </figure>
+    <figure class="example-player">
+      <figcaption><span class="model-name">BLIP-Live-MoD</span> in action</figcaption>
+      <div class="example-options" role="group" aria-label="Choose a model example" hidden>
+        <button type="button" aria-controls="plate-example" aria-pressed="true">Looking at the plate</button>
+        <button type="button" aria-controls="pot-example" aria-pressed="false">Reaching the pot</button>
+      </div>
+      <video id="plate-example" controls playsinline preload="none" width="1280" height="720" poster="assets/example-plate.webp" aria-label="Gaze example: remind the wearer to plate the tomatoes and onions">
+        <source src="assets/example-plate.mp4" type="video/mp4">
+        <a href="assets/example-plate.mp4">Watch the plate example</a>
+      </video>
+      <video id="pot-example" controls playsinline preload="none" width="1280" height="720" poster="assets/example-pot.webp" aria-label="Reach example: remind the wearer to stir the noodles when the pot comes within reach">
+        <source src="assets/example-pot.mp4" type="video/mp4">
+        <a href="assets/example-pot.mp4">Watch the pot example</a>
+      </video>
+    </figure>
   </section>
   <section class="tint" id="method"><div class="container section">
     <span class="kicker">Method</span><h2>How BLIP-Live-MoD works</h2>
