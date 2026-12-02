@@ -17,12 +17,14 @@
   <div class="navlinks"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a></div>
 </nav></header>
 <main id="main">
-  <section class="mast">
+  <section class="mast" aria-labelledby="paper-title">
     <div class="container hero">
       <div class="hero-copy">
-        <h1><span class="project-name">BLIP-Live-<b class="mod-accent">MoD</b></span><span class="full-title">Learning to See <span class="mod-accent">M</span>odalities <span class="mod-accent">o</span>n <span class="mod-accent">D</span>emand for Proactive Streaming Video Understanding</span></h1>
-        <p>A video assistant that learns when to speak and what modalities to look at next.</p>
-        <div class="actions"><a class="button primary" href="assets/promod.pdf">Read the paper <span aria-hidden="true">↗</span></a></div>
+        <h1 id="paper-title"><span class="project-name">BLIP-Live-<b class="mod-accent">MoD</b></span><span class="full-title">Learning to See <span class="mod-accent">M</span>odalities <span class="mod-accent">o</span>n <span class="mod-accent">D</span>emand for Proactive Streaming Video Understanding</span></h1>
+        <div class="credits">
+        <div class="authors" aria-label="Authors"><span>Dominick Reilly<sup>1,2</sup></span><span>Kanchana Ranasinghe<sup>2</sup></span><span>Shelby Heinecke<sup>2</sup></span><span>Silvio Savarese<sup>2</sup></span><span>Ran Xu<sup>2</sup></span><span>Juan Carlos Niebles<sup>2</sup></span><span>Srijan Das<sup>1</sup></span><span>Honglu Zhou<sup>2</sup></span></div>
+        <div class="affiliations"><span><sup>1</sup> University of North Carolina at Charlotte</span><span><sup>2</sup> Salesforce AI Research</span></div>
+        </div>
       </div>
       <figure class="movie">
         <video id="overview-video" controls playsinline preload="none" width="1280" height="720" poster="assets/overview.jpg" aria-label="BLIP-Live-MoD project overview">
@@ -34,16 +36,19 @@
           <span>Watch the overview<small>2 min 18 sec</small></span>
         </button>
       </figure>
+      <div class="actions" role="group" aria-label="Project resources">
+        <a class="button" href="assets/promod.pdf"><img src="assets/arxiv.svg" alt="">Paper</a>
+        <button class="button" type="button" disabled title="Code repository forthcoming"><img src="assets/github.svg" alt=""><span>Code<small class="release-note">(Coming soon!)</small></span></button>
+        <button class="button" type="button" disabled title="Dataset forthcoming"><img src="assets/huggingface.svg" alt=""><span>MM-ProBench<small class="release-note">(Coming soon!)</small></span></button>
+        <button class="button" type="button" disabled title="Models forthcoming"><img src="assets/huggingface.svg" alt=""><span>Models<small class="release-note">(Coming soon!)</small></span></button>
+      </div>
     </div>
   </section>
-  <div class="container credits">
-    <div class="authors" aria-label="Authors"><span>Dominick Reilly<sup>1,2</sup></span><span>Kanchana Ranasinghe<sup>2</sup></span><span>Shelby Heinecke<sup>2</sup></span><span>Silvio Savarese<sup>2</sup></span><span>Ran Xu<sup>2</sup></span><span>Juan Carlos Niebles<sup>2</sup></span><span>Srijan Das<sup>1</sup></span><span>Honglu Zhou<sup>2</sup></span></div>
-    <div class="affiliations"><span><sup>1</sup> University of North Carolina at Charlotte</span><span><sup>2</sup> Salesforce AI Research</span></div>
-  </div>
   <section class="container section split" id="overview">
     <div><span class="kicker">Overview</span><h2>Which modalities should your wearable assistant observe?</h2>
-    <p>Smart glasses can carry cameras, depth sensors, and eye trackers, yet most proactive video assistants rely on RGB video alone. Depth can help an assistant tell when a pot comes within reach, while gaze can reveal when your attention shifts to it. Which signal matters depends on your request and what’s happening at that moment, but keeping every sensor active and processing every input draws on the wearable’s limited battery.</p>
-    <p><span class="model-name">BLIP-Live-MoD</span> learns to observe modalities on demand. As video arrives, it uses your request and the evidence gathered so far to decide when to respond and which modalities to observe next.</p></div>
+    <!-- <p>Smart glasses can carry multiple sensors, such as RGB cameras, depth sensors, and eye trackers. Yet most proactive video assistants rely on RGB video alone. Depth can help an assistant tell when a pot comes within reach, while gaze can reveal when your attention shifts to it. Which signal matters depends on your request and what’s happening at that moment, but keeping every sensor active and processing every input draws on the wearable's limited battery.</p> -->
+    <p>Wearables like smart glasses can be equipped with multiple sensors, capturing not only RGB video but also depth and gaze. These modalities provide complementary information about the wearer's surroundings: depth reveals how far away objects are, while gaze indicates what the wearer is looking at. Depending on the task and situation, different modalities can provide the most useful information. However, continuously capturing and processing every modality can be costly, particularly for battery-constrained wearable devices.</p>
+    <p><span class="model-name">BLIP-Live-MoD</span> learns to observe modalities on demand, deciding which modalities are most useful based on the evidence seen so far. In doing so, it learns not only when to respond but also which modalities to observe next.</p></div>
       <figure class="viewer">
         <figcaption><span class="signal" aria-hidden="true"></span> Input modalities</figcaption>
         <div class="viewer-body">
