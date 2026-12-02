@@ -58,8 +58,8 @@
     <figure class="example-player">
       <figcaption><span class="model-name">BLIP-Live-MoD</span> in action</figcaption>
       <div class="example-options" role="group" aria-label="Choose a model example" hidden>
-        <button type="button" aria-controls="plate-example" aria-pressed="true">Looking at the plate</button>
-        <button type="button" aria-controls="pot-example" aria-pressed="false">Reaching the pot</button>
+        <button type="button" aria-controls="plate-example" aria-pressed="true">Example 1</button>
+        <button type="button" aria-controls="pot-example" aria-pressed="false">Example 2</button>
       </div>
       <video id="plate-example" controls playsinline preload="none" width="1280" height="720" poster="assets/example-plate.webp" aria-label="Gaze example: remind the wearer to plate the tomatoes and onions">
         <source src="assets/example-plate.mp4" type="video/mp4">
@@ -158,13 +158,13 @@
       <h3 id="benefits-title">Less power, competitive performance</h3>
       <p>Compared to using all modalities, <span class="model-name">BLIP-Live-MoD</span> processes fewer frames and uses less estimated power while remaining competitive across tasks.</p>
       <div class="benefit-grid">
-        <article><h4><strong>50%</strong> fewer input frames</h4><p>On ProactiveVideoQA-EGO, selection cuts the average from 3.0 input frames per step to 1.5.</p></article>
-        <article><h4><strong>≈52%</strong> lower estimated power</h4><p>On ProactiveVideoQA-EGO, the power estimate includes sensing, computation, and memory transfers.</p></article>
-        <article><h4><strong>+8.8</strong> points in mean F1</h4><p>On MM-ProBench, choosing when to observe depth and gaze improves the score from 28.2 to 37.0.</p></article>
+        <article><h4><strong>50%</strong> fewer input frames</h4><p>Selective sensing can cut the average from 3 frames per step to 1.5 in first-person video QA.</p></article>
+        <article><h4><strong>≈52%</strong> lower estimated power</h4><p>The estimate accounts for sensing, computation, and memory transfers at that frame budget.</p></article>
+        <article><h4><strong>Up to 31%</strong> better performance</h4><p>Compared to always-on multimodal sensing.</p></article>
       </div>
       <a href="assets/promod.pdf">Read the full evaluation in the paper ↗</a>
     </section>
   </div></section>
 </main>
-<footer class="container"><span>BLIP-Live-MoD · Proactive Modality on Demand</span><a href="#top">Back to top ↑</a></footer>
+<footer class="container"><span>BLIP-Live-MoD · Learning to See Modalities on Demand for Proactive Streaming Video Understanding</span><a href="#top">Back to top ↑</a></footer>
 </body></html>
