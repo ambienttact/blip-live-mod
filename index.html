@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eff7fb">
+  <meta name="description" content="BLIP-Live-MoD learns when to respond to a video stream and which visual inputs to observe next. Explore the method, MM-ProBench, and results.">
+  <title>BLIP-Live-MoD · Proactive Modality on Demand</title>
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="container" aria-label="Main navigation">
+  <a class="brand" href="#top"><img src="assets/salesforce.png" alt="Salesforce" width="50" height="35"><span>BLIP-Live-MoD</span></a>
+  <div class="navlinks"><a href="#overview">Overview</a><a href="#method">Method</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a></div>
+</nav></header>
+<main id="main">
+  <section class="mast">
+    <div class="container hero">
+      <div class="hero-copy">
+        <h1><span class="project-name">BLIP-Live-<b class="mod-accent">MoD</b></span><span class="full-title">Learning to See <span class="mod-accent">M</span>odalities <span class="mod-accent">o</span>n <span class="mod-accent">D</span>emand for Proactive Streaming Video Understanding</span></h1>
+        <p>A video assistant that learns when to speak and what modalities to look at next.</p>
+        <div class="actions"><a class="button primary" href="assets/promod.pdf">Read the paper <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <figure class="movie">
+        <video id="overview-video" controls playsinline preload="none" width="1280" height="720" poster="assets/overview.jpg" aria-label="BLIP-Live-MoD project overview">
+          <source src="assets/overview.mp4" type="video/mp4">
+          <a href="assets/overview.mp4">Watch the project overview</a>
+        </video>
+        <button class="video-play" type="button" aria-controls="overview-video" hidden>
+          <span aria-hidden="true">▶</span>
+          <span>Watch the overview<small>2 min 18 sec</small></span>
+        </button>
+      </figure>
+    </div>
+  </section>
+  <div class="container credits">
+    <div class="authors" aria-label="Authors"><span>Dominick Reilly<sup>1,2</sup></span><span>Kanchana Ranasinghe<sup>2</sup></span><span>Shelby Heinecke<sup>2</sup></span><span>Silvio Savarese<sup>2</sup></span><span>Ran Xu<sup>2</sup></span><span>Juan Carlos Niebles<sup>2</sup></span><span>Srijan Das<sup>1</sup></span><span>Honglu Zhou<sup>2</sup></span></div>
+    <div class="affiliations"><span><sup>1</sup> University of North Carolina at Charlotte</span><span><sup>2</sup> Salesforce AI Research</span></div>
+  </div>
+  <section class="container section split" id="overview">
+    <div><span class="kicker">Overview</span><h2>Which modalities should your wearable assistant observe?</h2>
+    <p>Smart glasses can carry cameras, depth sensors, and eye trackers, yet most proactive video assistants rely on RGB video alone. Depth can help an assistant tell when a pot comes within reach, while gaze can reveal when your attention shifts to it. Which signal matters depends on your request and what’s happening at that moment, but keeping every sensor active and processing every input draws on the wearable’s limited battery.</p>
+    <p><span class="model-name">BLIP-Live-MoD</span> learns to observe modalities on demand. As video arrives, it uses your request and the evidence gathered so far to decide when to respond and which modalities to observe next.</p></div>
+      <figure class="viewer">
+        <figcaption><span class="signal" aria-hidden="true"></span> Input modalities</figcaption>
+        <div class="viewer-body">
+          <div class="viewport"><img id="scene" src="assets/rgb.png" alt="First-person RGB image of a kitchen worktop" width="448" height="448"></div>
+          <div class="switches" role="group" aria-label="Select an input modality">
+            <button type="button" data-mode="rgb" aria-pressed="true"><img src="assets/rgb.png" alt=""><span>RGB</span></button>
+            <button type="button" data-mode="depth" aria-pressed="false"><img src="assets/depth.png" alt=""><span>Depth</span></button>
+            <button type="button" data-mode="gaze" aria-pressed="false"><img src="assets/gaze.png" alt=""><span>Gaze</span></button>
+          </div>
+        </div>
+        <p id="scene-note" aria-live="polite">RGB preserves the full scene in color.</p>
+      </figure>
+  </section>
+  <section class="tint" id="method"><div class="container section">
+    <span class="kicker">Method</span><h2>How BLIP-Live-MoD works</h2>
+    <p class="lead">Existing proactive models decide when to speak as video arrives. <span class="model-name">BLIP-Live-MoD</span> also decides which modalities to observe next, using the evidence it has gathered so far.</p>
+    <video class="architecture-video" autoplay muted loop playsinline controls width="1440" height="592" aria-label="Animated BLIP-Live-MoD architecture diagram">
+      <source src="assets/model_arch.mp4" type="video/mp4">
+      <a href="assets/model_arch.mp4">Watch the architecture animation</a>
+    </video>
+    <div class="method-stages">
+      <article><h3>Probing-based MLLM architecture</h3>
+        <p>RGB, depth, and gaze capture different properties of the same scene. For each selected modality, learned probes extract features from intermediate layers of a shared visual encoder. The model adds these features to its visual history to track the scene as the available observations change.</p></article>
+      <article><h3>Supervising modality selection without labels</h3>
+        <p>A teacher scores how likely the reference answer is under different combinations of sensor inputs. We use those scores to label which modalities to observe at each step, without hand-labeling sensor choices. Training covers every change in the resulting sequence and a sample of steps where the selection stays the same.</p></article>
+    </div>
+  </div></section>
+  <section class="container section" id="benchmark">
+    <span class="kicker">Benchmark</span><h2>MM-ProBench</h2>
+    <p class="lead">When should an assistant interrupt? Across 151 first-person recordings from EgoExo4D, annotators verified 1,002 events and the time window in which an alert would be appropriate.</p>
+    <div class="examples">
+      <article><div class="example-head"><span class="dot gaze"></span>552 gaze events</div><h3>When does the wearer look at the plate?</h3><p>In this example, <span class="model-name">BLIP-Live-MoD</span> begins with RGB, adds depth and gaze, then selects gaze as the wearer looks at the plate.</p><a href="assets/gaze-example.png">Inspect the annotated sequence <span aria-hidden="true">↗</span></a></article>
+      <article><div class="example-head"><span class="dot depth"></span>450 reach events</div><h3>When is the pot close enough to reach?</h3><p><span class="model-name">BLIP-Live-MoD</span> checks depth as the wearer approaches the pot and signals a response inside the annotated window for stirring the noodles.</p><a href="assets/reach-example.png">Inspect the annotated sequence <span aria-hidden="true">↗</span></a></article>
+    </div>
+  </section>
+  <section class="results" id="results"><div class="container section">
+    <span class="kicker">Results</span><h2>How does it perform?</h2>
+    <p class="lead">On first-person video QA, <span class="model-name">BLIP-Live-MoD</span> improves from 31.2 to 46.3 PAUC over its RGB-only base model. It also times gaze and reach alerts more accurately on MM-ProBench, where mean F1 rises from 32.4 to 37.0.</p>
+    <div class="comparison">
+      <div class="plot-head"><div><h3>Benchmark comparisons</h3><p>Scores out of 100. Higher is better within each panel.</p></div>
+        <label id="baseline-control" hidden>Compare against
+          <select id="baseline"><option value="base">VideoChat3 · RGB</option><option value="rgb">ProMM · RGB</option><option value="all">ProMM · all inputs</option></select>
+        </label>
+      </div>
+      <div class="legend"><span id="baseline-name">VideoChat3 · RGB</span><span>BLIP-Live-MoD · dynamic inputs</span></div>
+      <div class="score-grid">
+        <article class="score" data-base="32.4" data-rgb="35.8" data-all="28.2" data-ours="37.0">
+          <h3>MM-ProBench</h3><p>Mean F1</p>
+          <div class="bar-row"><span class="track" aria-hidden="true"><i style="width:32.4%"></i></span><span class="base-value" aria-label="Baseline score">32.4</span></div>
+          <div class="bar-row ours"><span class="track" aria-hidden="true"><i style="width:37.0%"></i></span><strong aria-label="BLIP-Live-MoD score">37.0</strong></div>
+          <small class="difference">+4.6 points</small>
+        </article>
+        <article class="score" data-base="31.2" data-rgb="40.3" data-all="46.4" data-ours="46.3">
+          <h3>ProactiveVideoQA-EGO</h3><p>PAUC · ω = 0.5</p>
+          <div class="bar-row"><span class="track" aria-hidden="true"><i style="width:31.2%"></i></span><span class="base-value" aria-label="Baseline score">31.2</span></div>
+          <div class="bar-row ours"><span class="track" aria-hidden="true"><i style="width:46.3%"></i></span><strong aria-label="BLIP-Live-MoD score">46.3</strong></div>
+          <small class="difference">+15.1 points</small>
+        </article>
+        <article class="score" data-base="29.0" data-rgb="38.6" data-all="41.8" data-ours="40.6">
+          <h3>ProactiveVideoQA-WEB</h3><p>PAUC · ω = 0.5</p>
+          <div class="bar-row"><span class="track" aria-hidden="true"><i style="width:29.0%"></i></span><span class="base-value" aria-label="Baseline score">29.0</span></div>
+          <div class="bar-row ours"><span class="track" aria-hidden="true"><i style="width:40.6%"></i></span><strong aria-label="BLIP-Live-MoD score">40.6</strong></div>
+          <small class="difference">+11.6 points</small>
+        </article>
+        <article class="score" data-base="51.4" data-rgb="63.1" data-all="64.2" data-ours="66.6">
+          <h3>StreamGaze</h3><p>Gaze-triggered alert accuracy</p>
+          <div class="bar-row"><span class="track" aria-hidden="true"><i style="width:51.4%"></i></span><span class="base-value" aria-label="Baseline score">51.4</span></div>
+          <div class="bar-row ours"><span class="track" aria-hidden="true"><i style="width:66.6%"></i></span><strong aria-label="BLIP-Live-MoD score">66.6</strong></div>
+          <small class="difference">+15.2 points</small>
+        </article>
+        <article class="score" data-base="52.8" data-rgb="56.1" data-all="56.1" data-ours="62.8">
+          <h3>StreamGaze</h3><p>Object appearance alert accuracy</p>
+          <div class="bar-row"><span class="track" aria-hidden="true"><i style="width:52.8%"></i></span><span class="base-value" aria-label="Baseline score">52.8</span></div>
+          <div class="bar-row ours"><span class="track" aria-hidden="true"><i style="width:62.8%"></i></span><strong aria-label="BLIP-Live-MoD score">62.8</strong></div>
+          <small class="difference">+10.0 points</small>
+        </article>
+        <article class="score" data-base="35.6" data-rgb="33.9" data-all="31.4" data-ours="37.5">
+          <h3>OVO-Timing</h3><p>Mean F1</p>
+          <div class="bar-row"><span class="track" aria-hidden="true"><i style="width:35.6%"></i></span><span class="base-value" aria-label="Baseline score">35.6</span></div>
+          <div class="bar-row ours"><span class="track" aria-hidden="true"><i style="width:37.5%"></i></span><strong aria-label="BLIP-Live-MoD score">37.5</strong></div>
+          <small class="difference">+1.9 points</small>
+        </article>
+      </div>
+      <p id="comparison-note" aria-live="polite">VideoChat3 sees RGB at every step. This comparison includes both multimodal adaptation and learned input selection.</p>
+    </div>
+    <section class="selection-benefits" aria-labelledby="benefits-title">
+      <h3 id="benefits-title">Less power, competitive performance</h3>
+      <p>Compared to using all modalities, <span class="model-name">BLIP-Live-MoD</span> processes fewer frames and uses less estimated power while remaining competitive across tasks.</p>
+      <div class="benefit-grid">
+        <article><h4><strong>50%</strong> fewer input frames</h4><p>On ProactiveVideoQA-EGO, selection cuts the average from 3.0 input frames per step to 1.5.</p></article>
+        <article><h4><strong>≈52%</strong> lower estimated power</h4><p>On ProactiveVideoQA-EGO, the power estimate includes sensing, computation, and memory transfers.</p></article>
+        <article><h4><strong>+8.8</strong> points in mean F1</h4><p>On MM-ProBench, choosing when to observe depth and gaze improves the score from 28.2 to 37.0.</p></article>
+      </div>
+      <a href="assets/promod.pdf">Read the full evaluation in the paper ↗</a>
+    </section>
+  </div></section>
+</main>
+<footer class="container"><span>BLIP-Live-MoD · Proactive Modality on Demand</span><a href="#top">Back to top ↑</a></footer>
+</body></html>
