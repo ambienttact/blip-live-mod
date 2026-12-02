@@ -40,6 +40,7 @@ p { color: var(--muted); line-height: 1.6; }
 .button { white-space: nowrap; justify-content: center; gap: .42rem; border: 1px solid #abc4d5; border-radius: 8px; background: #fff; color: var(--ink); padding: .6rem .7rem; font: inherit; font-size: .9rem; font-weight: 650; }
 @container (max-width: 425px) {
   .actions { display: grid; align-items: stretch; grid-template-columns: repeat(2, minmax(0, 9rem)); }
+  .actions > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: min(100%, 9rem); }
 }
 .button img { width: 18px; height: 18px; object-fit: contain; }
 a.button:hover { background: #e2eff7; text-decoration: none; }
