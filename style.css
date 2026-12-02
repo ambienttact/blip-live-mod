@@ -66,6 +66,8 @@ a.button:hover { background: #e2eff7; text-decoration: none; }
 .authors, .affiliations { display: flex; flex-wrap: wrap; gap: .4em 1.1em; }
 .authors { gap: .35em .95em; font-weight: 580; font-size: clamp(1.05rem,1.4vw,1.25rem); line-height: 1.4; }
 .authors span { white-space: nowrap; }
+.authors a { color: var(--blue); text-decoration: none; }
+.authors a:hover, .authors a:focus-visible { text-decoration: underline; }
 sup { font-size: .65em; color: var(--blue); }
 .affiliations { color: var(--muted); margin-top: .85rem; font-size: 1rem; }
 .section { padding-block: clamp(27.5px,3.25vw,47px); }
