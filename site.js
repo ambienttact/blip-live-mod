@@ -17,29 +17,30 @@ for (const button of buttons) {
   });
 }
 
-const overview = document.querySelector("#overview-video");
-const playButton = document.querySelector(".video-play");
-function showCover() {
-  overview.controls = false;
-  playButton.hidden = false;
-}
-function showPlayer() {
-  playButton.hidden = true;
-  overview.controls = true;
-}
-showCover();
-playButton.addEventListener("click", async () => {
-  showPlayer();
-  overview.focus();
-  try {
-    await overview.play();
-  } catch {
-    // A browser that blocks playback can still start it through native controls.
-    overview.controls = true;
+for (const playButton of document.querySelectorAll(".video-play")) {
+  const video = document.getElementById(playButton.getAttribute("aria-controls"));
+  function showCover() {
+    video.controls = false;
+    playButton.hidden = false;
   }
-});
-overview.addEventListener("play", showPlayer);
-overview.addEventListener("ended", showCover);
+  function showPlayer() {
+    playButton.hidden = true;
+    video.controls = true;
+  }
+  showCover();
+  playButton.addEventListener("click", async () => {
+    showPlayer();
+    video.focus();
+    try {
+      await video.play();
+    } catch {
+      // Keep native controls available if the browser blocks playback.
+      video.controls = true;
+    }
+  });
+  video.addEventListener("play", showPlayer);
+  video.addEventListener("ended", showCover);
+}
 
 const baseline = document.querySelector("#baseline");
 const notes = {

@@ -76,13 +76,24 @@
         <p>A teacher scores how likely the reference answer is under different combinations of sensor inputs. We use those scores to label which modalities to observe at each step, without hand-labeling sensor choices. Training covers every change in the resulting sequence and a sample of steps where the selection stays the same.</p></article>
     </div>
   </div></section>
-  <section class="container section" id="benchmark">
-    <span class="kicker">Benchmark</span><h2>MM-ProBench</h2>
-    <p class="lead">When should an assistant interrupt? Across 151 first-person recordings from EgoExo4D, annotators verified 1,002 events and the time window in which an alert would be appropriate.</p>
-    <div class="examples">
-      <article><div class="example-head"><span class="dot gaze"></span>552 gaze events</div><h3>When does the wearer look at the plate?</h3><p>In this example, <span class="model-name">BLIP-Live-MoD</span> begins with RGB, adds depth and gaze, then selects gaze as the wearer looks at the plate.</p><a href="assets/gaze-example.png">Inspect the annotated sequence <span aria-hidden="true">↗</span></a></article>
-      <article><div class="example-head"><span class="dot depth"></span>450 reach events</div><h3>When is the pot close enough to reach?</h3><p><span class="model-name">BLIP-Live-MoD</span> checks depth as the wearer approaches the pot and signals a response inside the annotated window for stirring the noodles.</p><a href="assets/reach-example.png">Inspect the annotated sequence <span aria-hidden="true">↗</span></a></article>
+  <section class="container section benchmark" id="benchmark" aria-labelledby="benchmark-title">
+    <span class="kicker">Benchmark</span><h2 id="benchmark-title">MM-ProBench</h2>
+    <p class="benchmark-detail">MM-ProBench evaluates multimodal proactive understanding in egocentric video. We curate 1,002 human-verified QAs from EgoExo4D that ask an assistant to respond when the wearer looks at a specified object or when that object comes within reach.</p>
+    <div class="movie benchmark-movie">
+      <video id="benchmark-video" controls playsinline preload="none" width="1920" height="1080" poster="assets/bench-poster.webp" aria-label="MM-ProBench gaze and reach event examples">
+        <source src="assets/bench_vid.mp4" type="video/mp4">
+        <a href="assets/bench_vid.mp4">Watch the MM-ProBench video</a>
+      </video>
+      <button class="video-play" type="button" aria-controls="benchmark-video" hidden>
+        <span aria-hidden="true">▶</span> Play benchmark video
+      </button>
     </div>
+    <dl class="benchmark-stats" aria-label="MM-ProBench statistics">
+      <div><dt>Human-verified QAs</dt><dd>1,002</dd></div>
+      <div><dt>Gaze-based QAs</dt><dd>552</dd></div>
+      <div><dt>Reach-based QAs</dt><dd>450</dd></div>
+      <div><dt>Hours of multimodal video</dt><dd>18.6</dd></div>
+    </dl>
   </section>
   <section class="results" id="results"><div class="container section">
     <span class="kicker">Results</span><h2>How does it perform?</h2>
