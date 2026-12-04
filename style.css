@@ -23,6 +23,8 @@ nav { justify-content: space-between; min-height: 68px; gap: 1rem; }
 .brand { gap: 14px; font-size: 19px; font-weight: 750; letter-spacing: -.05em; }
 .brand > span { border-left: 1px solid var(--line); padding-left: 15px; }
 .navlinks { gap: clamp(.8rem, 3vw, 2.25rem); font-size: .9rem; font-weight: 600; }
+.navlinks .family-link { padding: .6rem .9rem; border: 1px solid #c3d9e6; border-radius: 999px; background: #eaf5fb; color: var(--ink); white-space: nowrap; }
+.navlinks .family-link:hover { border-color: #8dbbd7; background: #dceef8; text-decoration: none; }
 .mast {
   border-bottom: 1px solid #c3d9e6;
   background-color: #eaf5fb;
