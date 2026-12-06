@@ -1,17 +1,53 @@
 const exampleOptions = document.querySelector(".example-options");
 const exampleButtons = exampleOptions.querySelectorAll("button");
 
+const timeline = document.querySelector(".example-timeline");
+const track = timeline.querySelector(".marker-track");
+
+function showMarkers(video) {
+  const {fps, frameCount, frames, steps} = exampleTimings[video.id];
+  const markers = frames.map(frame => {
+    const decision = steps[frame];
+    const marker = document.createElement("button");
+    marker.type = "button";
+    marker.className = "frame-marker";
+    if (decision) marker.classList.add(decision.toLowerCase());
+    marker.style.left = (100 * frame / frameCount) + "%";
+    marker.style.width = (100 / frames.length) + "%";
+    marker.title = (decision ? decision + " step" : "Observed frame") + " · " + (frame / fps).toFixed(2) + " s";
+    marker.setAttribute("aria-label", marker.title);
+    marker.addEventListener("click", () => {
+      video.pause();
+      video.currentTime = (frame + 0.5) / fps;
+    });
+    return marker;
+  });
+  track.replaceChildren(...markers);
+  timeline.hidden = false;
+  updateProgress(video);
+}
+
+function updateProgress(video) {
+  const ratio = video.duration ? video.currentTime / video.duration : 0;
+  track.style.setProperty("--progress", (100 * ratio) + "%");
+}
+
 function selectExample(selected) {
   for (const button of exampleButtons) {
     const video = document.getElementById(button.getAttribute("aria-controls"));
     const active = button === selected;
     if (!active) video.pause();
     video.hidden = !active;
+    if (active) showMarkers(video);
     button.setAttribute("aria-pressed", String(active));
   }
 }
 
 for (const button of exampleButtons) {
+  const video = document.getElementById(button.getAttribute("aria-controls"));
+  video.addEventListener("timeupdate", () => {
+    if (!video.hidden) updateProgress(video);
+  });
   button.addEventListener("click", () => selectExample(button));
 }
 selectExample(exampleButtons[0]);

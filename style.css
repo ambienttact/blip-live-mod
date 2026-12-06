@@ -159,3 +159,26 @@ footer { justify-content: space-between; padding-block: 26px; gap: 16px; color: 
   .affiliations { display: grid; }
 }
 @media (max-width: 380px) { nav { justify-content: center; } footer { align-items: start; flex-direction: column; } }
+
+.example-timeline { padding: 4px 18px 14px; background: white; }
+.marker-track { position: relative; height: 36px; }
+.marker-track::before {
+  content: ""; position: absolute; inset: 50% 0 auto; height: 2px;
+  background: linear-gradient(to right, #397ca8 var(--progress), #c9d6df var(--progress));
+}
+.frame-marker {
+  position: absolute; top: 0; height: 100%; transform: translateX(-50%);
+  border: 0; padding: 0; background: transparent; cursor: pointer;
+}
+.frame-marker::after, .marker-key i {
+  content: ""; display: inline-block; width: 2px; height: 8px;
+  border-radius: 2px; background: #899cac;
+}
+.frame-marker::after { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.frame-marker:is(.silent, .speak)::after, .marker-key :is(.silent, .speak) { width: 5px; height: 14px; background: #394e60; }
+.frame-marker.speak::after, .marker-key .speak { background: #0879bd; }
+.frame-marker:hover::after, .frame-marker:focus-visible::after { box-shadow: 0 0 0 3px #b6def3; }
+.marker-key, .marker-key span { display: flex; align-items: center; }
+.marker-key { gap: 8px 18px; flex-wrap: wrap; font-size: .8rem; color: #42596a; }
+.marker-key span { gap: 6px; }
+.seek-hint { margin-left: auto; font-size: .78rem; }

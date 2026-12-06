@@ -8,6 +8,7 @@
   <title>BLIP-Live-MoD · Proactive Modality on Demand</title>
   <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
   <link rel="stylesheet" href="style.css">
+  <script defer src="example-timings.js"></script>
   <script defer src="site.js"></script>
 </head>
 <body id="top">
@@ -61,14 +62,18 @@
         <button type="button" aria-controls="plate-example" aria-pressed="true">Example 1</button>
         <button type="button" aria-controls="pot-example" aria-pressed="false">Example 2</button>
       </div>
-      <video id="plate-example" controls playsinline preload="none" width="1280" height="720" poster="assets/example-plate.webp" aria-label="Gaze example: remind the wearer to plate the tomatoes and onions">
+      <video id="plate-example" controls playsinline preload="metadata" width="1280" height="720" aria-label="Gaze example: remind the wearer to plate the tomatoes and onions">
         <source src="assets/example-plate.mp4" type="video/mp4">
         <a href="assets/example-plate.mp4">Watch the plate example</a>
       </video>
-      <video id="pot-example" controls playsinline preload="none" width="1280" height="720" poster="assets/example-pot.webp" aria-label="Reach example: remind the wearer to stir the noodles when the pot comes within reach">
+      <video id="pot-example" controls playsinline preload="metadata" width="1280" height="720" aria-label="Reach example: remind the wearer to stir the noodles when the pot comes within reach">
         <source src="assets/example-pot.mp4" type="video/mp4">
         <a href="assets/example-pot.mp4">Watch the pot example</a>
       </video>
+      <div class="example-timeline" hidden>
+        <div class="marker-track" role="group" aria-label="Jump to a frame"></div>
+        <div class="marker-key"><span><i></i>Observed frame</span><span><i class="silent"></i>Silent step</span><span><i class="speak"></i>Speak step</span><small class="seek-hint">Click to seek in video</small></div>
+      </div>
     </figure>
   </section>
   <section class="tint" id="method"><div class="container section">
