@@ -47,6 +47,31 @@ p { color: var(--muted); line-height: 1.6; }
 .button img { width: 18px; height: 18px; object-fit: contain; }
 a.button:hover { background: #e2eff7; text-decoration: none; }
 .release-note { display: block; margin-top: .15em; font-size: .75rem; font-weight: 450; }
+.release-status {
+  grid-column: 1 / -1;
+  justify-self: center;
+  padding: .4rem .9rem;
+  border: 1px solid #efd58b;
+  border-radius: 12px;
+  background: #fff6d9;
+  color: #775010;
+  text-align: center;
+  text-wrap: balance;
+  font-size: .85rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.release-status::before, .release-note::before {
+  content: "";
+  display: inline-block;
+  width: .55em;
+  height: .55em;
+  margin-right: .5em;
+  vertical-align: .08em;
+  border-radius: 50%;
+  background: #d88a06;
+  box-shadow: 0 0 0 2px #f5b63133;
+}
 .button:disabled { color: #506577; background: #f4f9fc; cursor: default; }
 .example-player { min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: #f4f9fc; overflow: hidden; }
 .example-player figcaption {
